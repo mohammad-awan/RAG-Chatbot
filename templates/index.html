@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PDF/CSV RAG Chatbot</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}" />
+</head>
+
+<body>
+  <div class="page-bg">
+    <header class="hero">
+      <div class="hero-badge">AI Document Assistant</div>
+      <h1>PDF/CSV RAG Chatbot</h1>
+      <p>
+        Upload PDFs or CSV files, process them with embeddings, and ask questions
+        with source references.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="panel sidebar">
+        <div class="section-title">
+          <h2>Upload File</h2>
+          <p>PDF and CSV supported</p>
+        </div>
+
+        <label class="upload-card" for="fileInput">
+          <input type="file" id="fileInput" accept=".pdf,.csv" />
+          <div class="upload-icon">⬆</div>
+          <h3 id="fileName">Choose a document</h3>
+          <p>Click here to select your PDF or CSV file</p>
+        </label>
+
+        <button class="primary-btn" id="uploadBtn">
+          Upload & Process
+        </button>
+
+        <div class="status-text" id="uploadStatus"></div>
+
+        <div class="divider"></div>
+
+        <div class="section-title row-title">
+          <div>
+            <h2>Documents</h2>
+            <p>Select a ready document</p>
+          </div>
+
+          <button class="icon-btn" id="refreshBtn" title="Refresh">
+            ↻
+          </button>
+        </div>
+
+        <div class="documents-list" id="documentsList">
+          <div class="empty-state">No documents loaded yet.</div>
+        </div>
+      </section>
+
+      <section class="panel chat-panel">
+        <div class="chat-header">
+          <div>
+            <h2>Ask Questions</h2>
+            <p id="selectedDoc">No document selected</p>
+          </div>
+
+          <div class="status-pill" id="selectedStatus">Idle</div>
+        </div>
+
+        <div class="messages" id="messages">
+          <div class="message bot-message">
+            <div class="avatar">AI</div>
+            <div class="bubble">
+              Hello! Upload a PDF or CSV, wait until it becomes ready, then ask
+              a question from the selected document.
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <textarea
+            id="questionInput"
+            placeholder="Ask something from your selected document..."
+          ></textarea>
+
+          <button id="askBtn" class="send-btn">
+            Ask
+          </button>
+        </div>
+
+        <div class="status-text" id="chatStatus"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', path='/js/app.js') }}"></script>
+</body>
+</html>
